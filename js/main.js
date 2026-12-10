@@ -145,27 +145,58 @@ if (track && prevBtn && nextBtn && dotsContainer) {
 const filterBtns = document.querySelectorAll('.filter-btn');
 const destCards = document.querySelectorAll('.dest-full-card');
 
+function applyRegionFilter(filter) {
+    filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+    destCards.forEach(card => {
+        const region = card.dataset.region;
+        if (filter === 'all' || region === filter) {
+            card.classList.remove('hidden');
+            card.style.animation = 'fadeUp 0.5s ease forwards';
+        } else {
+            card.classList.add('hidden');
+        }
+    });
+}
+
 if (filterBtns.length > 0 && destCards.length > 0) {
     filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const filter = btn.dataset.filter;
-
-            // Update active button
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            // Filter cards with animation
-            destCards.forEach(card => {
-                const region = card.dataset.region;
-                if (filter === 'all' || region === filter) {
-                    card.classList.remove('hidden');
-                    card.style.animation = 'fadeUp 0.5s ease forwards';
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        });
+        btn.addEventListener('click', () => applyRegionFilter(btn.dataset.filter));
     });
+
+    const initialRegion = new URLSearchParams(window.location.search).get('region');
+    if (initialRegion && document.querySelector(`.filter-btn[data-filter="${initialRegion}"]`)) {
+        applyRegionFilter(initialRegion);
+    }
+}
+
+// ===== Pre-fill Contact Form from Destination CTA =====
+const contactFormEl = document.getElementById('contactForm');
+if (contactFormEl) {
+    const destKey = new URLSearchParams(window.location.search).get('dest');
+    const messageField = document.getElementById('message');
+    const subjectField = document.getElementById('subject');
+
+    function prefillDestinationInquiry() {
+        if (!destKey || !messageField) return;
+        const placeName = t(destKey);
+        const template = t('dest.prefillTemplate');
+        if (placeName && template && !messageField.dataset.userEdited) {
+            messageField.value = template.replace('{place}', placeName);
+        }
+    }
+
+    if (destKey) {
+        if (subjectField) subjectField.value = 'general';
+        if (messageField) {
+            messageField.addEventListener('input', () => {
+                messageField.dataset.userEdited = 'true';
+            });
+        }
+        prefillDestinationInquiry();
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', prefillDestinationInquiry);
+        });
+    }
 }
 
 // ===== Scroll Reveal =====

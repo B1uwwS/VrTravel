@@ -542,6 +542,21 @@ ul { list-style: none; }
     color: rgba(255,255,255,0.8);
 }
 
+.dest-card-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sand-light);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.dest-card:hover .dest-card-link {
+    transform: translateX(4px);
+    color: var(--white);
+}
+
 /* ===== STORIES / BLOG ===== */
 .stories-grid {
     display: grid;
@@ -822,6 +837,8 @@ ul { list-style: none; }
     overflow: hidden;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
+    display: flex;
+    flex-direction: column;
 }
 
 .dest-full-card:hover {
@@ -865,6 +882,9 @@ ul { list-style: none; }
 
 .dest-full-body {
     padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .dest-full-body h3 {
@@ -886,11 +906,71 @@ ul { list-style: none; }
     gap: 20px;
     font-size: 0.8rem;
     color: var(--text-muted);
+    margin-top: auto;
+    padding-top: 8px;
 }
 
 .dest-meta i {
     color: var(--sand-dark);
     margin-right: 4px;
+}
+
+.dest-card-cta {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-200);
+}
+
+.btn-dest-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 20px;
+    background: var(--ocean-pale);
+    color: var(--ocean-mid);
+    border-color: transparent;
+    font-size: 0.9rem;
+}
+
+.btn-dest-cta:hover {
+    background: var(--ocean-mid);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(21, 101, 192, 0.25);
+}
+
+.dest-cta-banner {
+    background: linear-gradient(135deg, var(--ocean-dark), var(--ocean-mid));
+    color: var(--white);
+}
+
+.dest-cta-banner .section-tag {
+    color: var(--sand-light);
+}
+
+.dest-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.dest-cta-text {
+    max-width: 640px;
+}
+
+.dest-cta-text h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    margin-bottom: 12px;
+}
+
+.dest-cta-text p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+}
+
+.dest-cta-actions {
+    flex-shrink: 0;
 }
 
 /* ===== ABOUT PAGE ===== */
@@ -1285,7 +1365,8 @@ ul { list-style: none; }
     .stories-grid .story-card:last-child {
         grid-column: span 1;
     }
-    .newsletter-inner {
+    .newsletter-inner,
+    .dest-cta-inner {
         flex-direction: column;
         text-align: center;
         gap: 30px;
