@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body data-title-i18n="title.home">
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
@@ -19,14 +19,20 @@
                 <span>Vr<strong>Travel</strong></span>
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="destinations.html">Destinations</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html" class="active" data-i18n="nav.home">Home</a></li>
+                <li><a href="destinations.html" data-i18n="nav.destinations">Destinations</a></li>
+                <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -34,16 +40,16 @@
     <header class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <p class="hero-tag">✈️ Your Journey Begins Here</p>
-            <h1>Discover the World,<br>One Story at a Time</h1>
-            <p class="hero-subtitle">Travel tips, hidden gems, and unforgettable adventures from every corner of the globe.</p>
+            <p class="hero-tag" data-i18n="hero.tag">✈️ Your Journey Begins Here</p>
+            <h1 data-i18n-html="hero.title">Discover the World,<br>One Story at a Time</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Travel tips, hidden gems, and unforgettable adventures from every corner of the globe.</p>
             <div class="hero-buttons">
-                <a href="destinations.html" class="btn btn-primary">Explore Destinations</a>
-                <a href="about.html" class="btn btn-outline">Our Story</a>
+                <a href="destinations.html" class="btn btn-primary" data-i18n="hero.ctaExplore">Explore Destinations</a>
+                <a href="about.html" class="btn btn-outline" data-i18n="hero.ctaStory">Our Story</a>
             </div>
         </div>
         <div class="hero-scroll">
-            <span>Scroll Down</span>
+            <span data-i18n="hero.scroll">Scroll Down</span>
             <i class="fas fa-chevron-down"></i>
         </div>
     </header>
@@ -52,54 +58,54 @@
     <section class="section featured">
         <div class="container">
             <div class="section-header">
-                <p class="section-tag">Popular Places</p>
-                <h2>Featured Destinations</h2>
-                <p class="section-desc">Handpicked destinations that will ignite your wanderlust and inspire your next adventure.</p>
+                <p class="section-tag" data-i18n="featured.tag">Popular Places</p>
+                <h2 data-i18n="featured.title">Featured Destinations</h2>
+                <p class="section-desc" data-i18n="featured.desc">Handpicked destinations that will ignite your wanderlust and inspire your next adventure.</p>
             </div>
             <div class="destinations-grid">
                 <div class="dest-card dest-card-large">
                     <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Maldives beach">
                     <div class="dest-card-overlay">
-                        <span class="dest-tag">Tropical</span>
-                        <h3>Maldives</h3>
-                        <p>Crystal-clear waters and paradise islands</p>
+                        <span class="dest-tag" data-i18n="tag.tropical">Tropical</span>
+                        <h3 data-i18n="place.maldives">Maldives</h3>
+                        <p data-i18n="place.maldivesShort">Crystal-clear waters and paradise islands</p>
                     </div>
                 </div>
                 <div class="dest-card">
                     <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80" alt="Paris">
                     <div class="dest-card-overlay">
-                        <span class="dest-tag">Europe</span>
-                        <h3>Paris, France</h3>
-                        <p>The city of light and love</p>
+                        <span class="dest-tag" data-i18n="region.europe">Europe</span>
+                        <h3 data-i18n="place.paris">Paris, France</h3>
+                        <p data-i18n="place.parisShort">The city of light and love</p>
                     </div>
                 </div>
                 <div class="dest-card">
                     <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=600&q=80" alt="Tokyo">
                     <div class="dest-card-overlay">
-                        <span class="dest-tag">Asia</span>
-                        <h3>Tokyo, Japan</h3>
-                        <p>Where tradition meets the future</p>
+                        <span class="dest-tag" data-i18n="region.asia">Asia</span>
+                        <h3 data-i18n="place.tokyo">Tokyo, Japan</h3>
+                        <p data-i18n="place.tokyoShort">Where tradition meets the future</p>
                     </div>
                 </div>
                 <div class="dest-card">
                     <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=600&q=80" alt="Dubai">
                     <div class="dest-card-overlay">
-                        <span class="dest-tag">Middle East</span>
-                        <h3>Dubai, UAE</h3>
-                        <p>A city of wonders and luxury</p>
+                        <span class="dest-tag" data-i18n="region.middleEast">Middle East</span>
+                        <h3 data-i18n="place.dubai">Dubai, UAE</h3>
+                        <p data-i18n="place.dubaiShort">A city of wonders and luxury</p>
                     </div>
                 </div>
                 <div class="dest-card">
                     <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Swiss Alps">
                     <div class="dest-card-overlay">
-                        <span class="dest-tag">Adventure</span>
-                        <h3>Swiss Alps</h3>
-                        <p>Majestic mountains and alpine beauty</p>
+                        <span class="dest-tag" data-i18n="tag.adventure">Adventure</span>
+                        <h3 data-i18n="place.swissAlps">Swiss Alps</h3>
+                        <p data-i18n="place.swissAlpsShort">Majestic mountains and alpine beauty</p>
                     </div>
                 </div>
             </div>
             <div class="section-cta">
-                <a href="destinations.html" class="btn btn-primary">View All Destinations →</a>
+                <a href="destinations.html" class="btn btn-primary" data-i18n="featured.viewAll">View All Destinations →</a>
             </div>
         </div>
     </section>
@@ -108,54 +114,54 @@
     <section class="section stories">
         <div class="container">
             <div class="section-header">
-                <p class="section-tag">Latest Stories</p>
-                <h2>Travel Blog</h2>
-                <p class="section-desc">Fresh stories, practical tips, and honest guides from our latest adventures.</p>
+                <p class="section-tag" data-i18n="blog.tag">Latest Stories</p>
+                <h2 data-i18n="blog.title">Travel Blog</h2>
+                <p class="section-desc" data-i18n="blog.desc">Fresh stories, practical tips, and honest guides from our latest adventures.</p>
             </div>
             <div class="stories-grid">
                 <article class="story-card">
                     <div class="story-img">
                         <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali temple">
-                        <span class="story-category">Southeast Asia</span>
+                        <span class="story-category" data-i18n="blog.cat.sea">Southeast Asia</span>
                     </div>
                     <div class="story-body">
                         <div class="story-meta">
-                            <span><i class="far fa-calendar"></i> Nov 20, 2026</span>
-                            <span><i class="far fa-clock"></i> 5 min read</span>
+                            <span><i class="far fa-calendar"></i> <span data-i18n="blog.s1.date">Nov 20, 2026</span></span>
+                            <span><i class="far fa-clock"></i> <span data-i18n="blog.s1.read">5 min read</span></span>
                         </div>
-                        <h3>10 Hidden Gems in Bali You Won't Find in Guidebooks</h3>
-                        <p>Beyond the tourist traps — discover Bali's secret waterfalls, temples, and rice terraces that most visitors miss.</p>
-                        <a href="#" class="read-more">Read More →</a>
+                        <h3 data-i18n="blog.s1.title">10 Hidden Gems in Bali You Won't Find in Guidebooks</h3>
+                        <p data-i18n="blog.s1.desc">Beyond the tourist traps — discover Bali's secret waterfalls, temples, and rice terraces that most visitors miss.</p>
+                        <a href="#" class="read-more" data-i18n="blog.readMore">Read More →</a>
                     </div>
                 </article>
                 <article class="story-card">
                     <div class="story-img">
                         <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80" alt="Northern Lights">
-                        <span class="story-category">Scandinavia</span>
+                        <span class="story-category" data-i18n="blog.cat.scandi">Scandinavia</span>
                     </div>
                     <div class="story-body">
                         <div class="story-meta">
-                            <span><i class="far fa-calendar"></i> Nov 15, 2026</span>
-                            <span><i class="far fa-clock"></i> 7 min read</span>
+                            <span><i class="far fa-calendar"></i> <span data-i18n="blog.s2.date">Nov 15, 2026</span></span>
+                            <span><i class="far fa-clock"></i> <span data-i18n="blog.s2.read">7 min read</span></span>
                         </div>
-                        <h3>Chasing the Northern Lights: A Complete Guide</h3>
-                        <p>Everything you need to know about witnessing the aurora borealis — best locations, timing, and photography tips.</p>
-                        <a href="#" class="read-more">Read More →</a>
+                        <h3 data-i18n="blog.s2.title">Chasing the Northern Lights: A Complete Guide</h3>
+                        <p data-i18n="blog.s2.desc">Everything you need to know about witnessing the aurora borealis — best locations, timing, and photography tips.</p>
+                        <a href="#" class="read-more" data-i18n="blog.readMore">Read More →</a>
                     </div>
                 </article>
                 <article class="story-card">
                     <div class="story-img">
                         <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&q=80" alt="Road trip USA">
-                        <span class="story-category">North America</span>
+                        <span class="story-category" data-i18n="blog.cat.na">North America</span>
                     </div>
                     <div class="story-body">
                         <div class="story-meta">
-                            <span><i class="far fa-calendar"></i> Nov 10, 2026</span>
-                            <span><i class="far fa-clock"></i> 6 min read</span>
+                            <span><i class="far fa-calendar"></i> <span data-i18n="blog.s3.date">Nov 10, 2026</span></span>
+                            <span><i class="far fa-clock"></i> <span data-i18n="blog.s3.read">6 min read</span></span>
                         </div>
-                        <h3>The Ultimate Pacific Coast Highway Road Trip</h3>
-                        <p>From San Francisco to San Diego — the must-stop viewpoints, beaches, and small towns along the iconic PCH.</p>
-                        <a href="#" class="read-more">Read More →</a>
+                        <h3 data-i18n="blog.s3.title">The Ultimate Pacific Coast Highway Road Trip</h3>
+                        <p data-i18n="blog.s3.desc">From San Francisco to San Diego — the must-stop viewpoints, beaches, and small towns along the iconic PCH.</p>
+                        <a href="#" class="read-more" data-i18n="blog.readMore">Read More →</a>
                     </div>
                 </article>
             </div>
@@ -166,9 +172,9 @@
     <section class="section gallery-section">
         <div class="container">
             <div class="section-header">
-                <p class="section-tag">Photo Gallery</p>
-                <h2>Moments from Our Travels</h2>
-                <p class="section-desc">A visual journey through breathtaking landscapes and vibrant cultures.</p>
+                <p class="section-tag" data-i18n="gallery.tag">Photo Gallery</p>
+                <h2 data-i18n="gallery.title">Moments from Our Travels</h2>
+                <p class="section-desc" data-i18n="gallery.desc">A visual journey through breathtaking landscapes and vibrant cultures.</p>
             </div>
             <div class="gallery-carousel" id="galleryCarousel">
                 <div class="gallery-track" id="galleryTrack">
@@ -207,12 +213,12 @@
         <div class="container">
             <div class="newsletter-inner">
                 <div class="newsletter-text">
-                    <h2>Never Miss an Adventure</h2>
-                    <p>Subscribe to our newsletter and get the latest travel stories, tips, and exclusive destination guides delivered to your inbox.</p>
+                    <h2 data-i18n="newsletter.title">Never Miss an Adventure</h2>
+                    <p data-i18n="newsletter.desc">Subscribe to our newsletter and get the latest travel stories, tips, and exclusive destination guides delivered to your inbox.</p>
                 </div>
                 <form class="newsletter-form" id="newsletterForm">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                    <input type="email" placeholder="Enter your email address" data-i18n-placeholder="newsletter.placeholder" required>
+                    <button type="submit" class="btn btn-primary" data-i18n="newsletter.btn">Subscribe</button>
                 </form>
             </div>
         </div>
@@ -227,7 +233,7 @@
                         <i class="fas fa-globe-americas"></i>
                         <span>Vr<strong>Travel</strong></span>
                     </a>
-                    <p>Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
+                    <p data-i18n="footer.brandDesc">Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
                     <div class="social-links">
                         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -236,38 +242,39 @@
                     </div>
                 </div>
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h4 data-i18n="footer.quickLinks">Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="destinations.html">Destinations</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="destinations.html" data-i18n="nav.destinations">Destinations</a></li>
+                        <li><a href="about.html" data-i18n="footer.aboutUs">About Us</a></li>
+                        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Top Destinations</h4>
+                    <h4 data-i18n="footer.topDest">Top Destinations</h4>
                     <ul>
-                        <li><a href="#">Maldives</a></li>
-                        <li><a href="#">Paris, France</a></li>
-                        <li><a href="#">Tokyo, Japan</a></li>
-                        <li><a href="#">Swiss Alps</a></li>
+                        <li><a href="destinations.html" data-i18n="place.maldives">Maldives</a></li>
+                        <li><a href="destinations.html" data-i18n="place.paris">Paris, France</a></li>
+                        <li><a href="destinations.html" data-i18n="place.tokyo">Tokyo, Japan</a></li>
+                        <li><a href="destinations.html" data-i18n="place.swissAlps">Swiss Alps</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Contact</h4>
+                    <h4 data-i18n="footer.contact">Contact</h4>
                     <ul>
                         <li><i class="fas fa-envelope"></i> hello@vrtravel.com</li>
                         <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-                        <li><i class="fas fa-map-marker-alt"></i> Wanderlust HQ</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.hq">Wanderlust HQ</span></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
             </div>
         </div>
     </footer>
 
+    <script src="js/translations.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

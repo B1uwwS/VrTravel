@@ -1,3 +1,56 @@
+// ===== Language Switcher (EN / RU) =====
+const LANG_STORAGE_KEY = 'vrtravel_lang';
+let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+if (typeof TRANSLATIONS !== 'undefined' && !TRANSLATIONS[currentLang]) {
+    currentLang = 'en';
+}
+
+function t(key) {
+    if (typeof TRANSLATIONS === 'undefined') return '';
+    return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || '';
+}
+
+function applyTranslations(lang) {
+    if (typeof TRANSLATIONS === 'undefined' || !TRANSLATIONS[lang]) return;
+    currentLang = lang;
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+    document.documentElement.lang = lang;
+
+    const titleKey = document.body.dataset.titleI18n;
+    if (titleKey && t(titleKey)) {
+        document.title = t(titleKey);
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const value = t(el.dataset.i18n);
+        if (value) el.textContent = value;
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const value = t(el.dataset.i18nHtml);
+        if (value) el.innerHTML = value;
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const value = t(el.dataset.i18nPlaceholder);
+        if (value) el.setAttribute('placeholder', value);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isActive = btn.dataset.lang === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+    });
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        applyTranslations(btn.dataset.lang);
+    });
+});
+
+applyTranslations(currentLang);
+
 // ===== Navbar Scroll =====
 const navbar = document.getElementById('navbar');
 if (navbar && !navbar.classList.contains('navbar-solid')) {
@@ -171,12 +224,13 @@ if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const btn = contactForm.querySelector('button[type="submit"]');
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+        const sentLabel = t('form.sent') || 'Message Sent!';
+        const submitLabel = t('form.submit') || 'Send Message';
+        btn.innerHTML = `<i class="fas fa-check"></i> ${sentLabel}`;
         btn.style.background = '#27ae60';
         btn.disabled = true;
         setTimeout(() => {
-            btn.innerHTML = originalText;
+            btn.innerHTML = `<span data-i18n="form.submit">${t('form.submit') || submitLabel}</span> <i class="fas fa-paper-plane"></i>`;
             btn.style.background = '';
             btn.disabled = false;
             contactForm.reset();
@@ -191,10 +245,10 @@ if (newsletterForm) {
         e.preventDefault();
         const btn = newsletterForm.querySelector('button[type="submit"]');
         const input = newsletterForm.querySelector('input');
-        btn.textContent = '✓ Subscribed!';
+        btn.textContent = t('newsletter.subscribed') || '✓ Subscribed!';
         input.value = '';
         setTimeout(() => {
-            btn.textContent = 'Subscribe';
+            btn.textContent = t('newsletter.btn') || 'Subscribe';
         }, 3000);
     });
 }

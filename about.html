@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body data-title-i18n="title.about">
 
     <!-- Navigation -->
     <nav class="navbar navbar-solid" id="navbar">
@@ -19,14 +19,20 @@
                 <span>Vr<strong>Travel</strong></span>
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="destinations.html">Destinations</a></li>
-                <li><a href="about.html" class="active">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="destinations.html" data-i18n="nav.destinations">Destinations</a></li>
+                <li><a href="about.html" class="active" data-i18n="nav.about">About</a></li>
+                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -34,8 +40,8 @@
     <header class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1400&q=80')">
         <div class="hero-overlay"></div>
         <div class="page-hero-content">
-            <h1>About VrTravel</h1>
-            <p>The story behind our passion for exploring the world</p>
+            <h1 data-i18n="aboutPage.title">About VrTravel</h1>
+            <p data-i18n="aboutPage.subtitle">The story behind our passion for exploring the world</p>
         </div>
     </header>
 
@@ -44,10 +50,10 @@
         <div class="container">
             <div class="about-grid">
                 <div class="about-text">
-                    <h2>Our Story</h2>
-                    <p>VrTravel was born from a simple belief: that the world is too beautiful to stay in one place. What started as a personal travel journal in 2020 has grown into a community of passionate explorers sharing stories, tips, and inspiration from every corner of the globe.</p>
-                    <p>We're not your typical travel blog. We go beyond the tourist traps to find the hidden gems — the quiet village café with the best espresso, the secret beach only locals know, the mountain trail that leads to an unforgettable sunrise.</p>
-                    <p>Every story on VrTravel is written from genuine experience. We believe in authentic, responsible travel that respects local cultures and preserves the natural beauty of the places we visit.</p>
+                    <h2 data-i18n="about.storyTitle">Our Story</h2>
+                    <p data-i18n="about.p1">VrTravel was born from a simple belief: that the world is too beautiful to stay in one place. What started as a personal travel journal in 2020 has grown into a community of passionate explorers sharing stories, tips, and inspiration from every corner of the globe.</p>
+                    <p data-i18n="about.p2">We're not your typical travel blog. We go beyond the tourist traps to find the hidden gems — the quiet village café with the best espresso, the secret beach only locals know, the mountain trail that leads to an unforgettable sunrise.</p>
+                    <p data-i18n="about.p3">Every story on VrTravel is written from genuine experience. We believe in authentic, responsible travel that respects local cultures and preserves the natural beauty of the places we visit.</p>
                 </div>
                 <div class="about-image">
                     <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=600&q=80" alt="Travelers exploring">
@@ -62,19 +68,19 @@
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-number" data-count="47">0</div>
-                    <p>Countries Explored</p>
+                    <p data-i18n="stats.countries">Countries Explored</p>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" data-count="200">0</div>
-                    <p>Stories Published</p>
+                    <p data-i18n="stats.stories">Stories Published</p>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" data-count="50">0</div>
-                    <p>Travel Guides</p>
+                    <p data-i18n="stats.guides">Travel Guides</p>
                 </div>
                 <div class="stat-item">
                     <div class="stat-number" data-count="6">0</div>
-                    <p>Years Traveling</p>
+                    <p data-i18n="stats.years">Years Traveling</p>
                 </div>
             </div>
         </div>
@@ -84,29 +90,29 @@
     <section class="section values-section">
         <div class="container">
             <div class="section-header">
-                <p class="section-tag">What Drives Us</p>
-                <h2>Our Values</h2>
+                <p class="section-tag" data-i18n="values.tag">What Drives Us</p>
+                <h2 data-i18n="values.title">Our Values</h2>
             </div>
             <div class="values-grid">
                 <div class="value-card">
                     <div class="value-icon"><i class="fas fa-heart"></i></div>
-                    <h3>Authentic Stories</h3>
-                    <p>Every post is based on real experiences — no sponsored fluff, no exaggerated reviews. Just honest, heartfelt travel narratives.</p>
+                    <h3 data-i18n="values.v1.title">Authentic Stories</h3>
+                    <p data-i18n="values.v1.desc">Every post is based on real experiences — no sponsored fluff, no exaggerated reviews. Just honest, heartfelt travel narratives.</p>
                 </div>
                 <div class="value-card">
                     <div class="value-icon"><i class="fas fa-leaf"></i></div>
-                    <h3>Responsible Travel</h3>
-                    <p>We promote sustainable tourism that supports local communities, respects wildlife, and protects the environment.</p>
+                    <h3 data-i18n="values.v2.title">Responsible Travel</h3>
+                    <p data-i18n="values.v2.desc">We promote sustainable tourism that supports local communities, respects wildlife, and protects the environment.</p>
                 </div>
                 <div class="value-card">
                     <div class="value-icon"><i class="fas fa-users"></i></div>
-                    <h3>Community First</h3>
-                    <p>VrTravel is built by travelers, for travelers. We share tips, answer questions, and help each other explore with confidence.</p>
+                    <h3 data-i18n="values.v3.title">Community First</h3>
+                    <p data-i18n="values.v3.desc">VrTravel is built by travelers, for travelers. We share tips, answer questions, and help each other explore with confidence.</p>
                 </div>
                 <div class="value-card">
                     <div class="value-icon"><i class="fas fa-compass"></i></div>
-                    <h3>Off the Beaten Path</h3>
-                    <p>We specialize in finding hidden gems and unique experiences that go beyond typical tourist itineraries.</p>
+                    <h3 data-i18n="values.v4.title">Off the Beaten Path</h3>
+                    <p data-i18n="values.v4.desc">We specialize in finding hidden gems and unique experiences that go beyond typical tourist itineraries.</p>
                 </div>
             </div>
         </div>
@@ -121,7 +127,7 @@
                         <i class="fas fa-globe-americas"></i>
                         <span>Vr<strong>Travel</strong></span>
                     </a>
-                    <p>Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
+                    <p data-i18n="footer.brandDesc">Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
                     <div class="social-links">
                         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -130,38 +136,39 @@
                     </div>
                 </div>
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h4 data-i18n="footer.quickLinks">Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="destinations.html">Destinations</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="destinations.html" data-i18n="nav.destinations">Destinations</a></li>
+                        <li><a href="about.html" data-i18n="footer.aboutUs">About Us</a></li>
+                        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Top Destinations</h4>
+                    <h4 data-i18n="footer.topDest">Top Destinations</h4>
                     <ul>
-                        <li><a href="#">Maldives</a></li>
-                        <li><a href="#">Paris, France</a></li>
-                        <li><a href="#">Tokyo, Japan</a></li>
-                        <li><a href="#">Swiss Alps</a></li>
+                        <li><a href="destinations.html" data-i18n="place.maldives">Maldives</a></li>
+                        <li><a href="destinations.html" data-i18n="place.paris">Paris, France</a></li>
+                        <li><a href="destinations.html" data-i18n="place.tokyo">Tokyo, Japan</a></li>
+                        <li><a href="destinations.html" data-i18n="place.swissAlps">Swiss Alps</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Contact</h4>
+                    <h4 data-i18n="footer.contact">Contact</h4>
                     <ul>
                         <li><i class="fas fa-envelope"></i> hello@vrtravel.com</li>
                         <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-                        <li><i class="fas fa-map-marker-alt"></i> Wanderlust HQ</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.hq">Wanderlust HQ</span></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
             </div>
         </div>
     </footer>
 
+    <script src="js/translations.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

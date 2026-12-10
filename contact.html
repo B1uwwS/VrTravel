@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body data-title-i18n="title.contact">
 
     <!-- Navigation -->
     <nav class="navbar navbar-solid" id="navbar">
@@ -19,14 +19,20 @@
                 <span>Vr<strong>Travel</strong></span>
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="destinations.html">Destinations</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="destinations.html" data-i18n="nav.destinations">Destinations</a></li>
+                <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -34,8 +40,8 @@
     <header class="page-hero page-hero-small" style="background-image: url('https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=1400&q=80')">
         <div class="hero-overlay"></div>
         <div class="page-hero-content">
-            <h1>Get in Touch</h1>
-            <p>Have a question, collaboration idea, or just want to say hello? We'd love to hear from you.</p>
+            <h1 data-i18n="contactPage.title">Get in Touch</h1>
+            <p data-i18n="contactPage.subtitle">Have a question, collaboration idea, or just want to say hello? We'd love to hear from you.</p>
         </div>
     </header>
 
@@ -44,28 +50,28 @@
         <div class="container">
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h2>Let's Connect</h2>
-                    <p>Whether you have a travel question, want to collaborate, or just want to share your own travel story — we're all ears!</p>
+                    <h2 data-i18n="contact.connectTitle">Let's Connect</h2>
+                    <p data-i18n="contact.connectDesc">Whether you have a travel question, want to collaborate, or just want to share your own travel story — we're all ears!</p>
 
                     <div class="contact-detail">
                         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                         <div>
-                            <h4>Email</h4>
+                            <h4 data-i18n="contact.emailLabel">Email</h4>
                             <p>hello@vrtravel.com</p>
                         </div>
                     </div>
                     <div class="contact-detail">
                         <div class="contact-icon"><i class="fas fa-phone"></i></div>
                         <div>
-                            <h4>Phone</h4>
+                            <h4 data-i18n="contact.phoneLabel">Phone</h4>
                             <p>+1 (555) 123-4567</p>
                         </div>
                     </div>
                     <div class="contact-detail">
                         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
-                            <h4>Location</h4>
-                            <p>Currently exploring the globe 🌍</p>
+                            <h4 data-i18n="contact.locationLabel">Location</h4>
+                            <p data-i18n="contact.locationVal">Currently exploring the globe 🌍</p>
                         </div>
                     </div>
 
@@ -80,28 +86,28 @@
                 <div class="contact-form-wrap">
                     <form class="contact-form" id="contactForm">
                         <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            <label for="name" data-i18n="form.name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" data-i18n-placeholder="form.namePlaceholder" required>
                         </div>
                         <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            <label for="email" data-i18n="form.email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" data-i18n-placeholder="form.emailPlaceholder" required>
                         </div>
                         <div class="form-group">
-                            <label for="subject">Subject</label>
+                            <label for="subject" data-i18n="form.subject">Subject</label>
                             <select id="subject" name="subject">
-                                <option value="">Select a topic...</option>
-                                <option value="general">General Inquiry</option>
-                                <option value="collaboration">Collaboration</option>
-                                <option value="story">Share a Travel Story</option>
-                                <option value="feedback">Feedback</option>
+                                <option value="" data-i18n="form.subjectDefault">Select a topic...</option>
+                                <option value="general" data-i18n="form.subjectGeneral">General Inquiry</option>
+                                <option value="collaboration" data-i18n="form.subjectCollab">Collaboration</option>
+                                <option value="story" data-i18n="form.subjectStory">Share a Travel Story</option>
+                                <option value="feedback" data-i18n="form.subjectFeedback">Feedback</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tell us what's on your mind..." required></textarea>
+                            <label for="message" data-i18n="form.message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us what's on your mind..." data-i18n-placeholder="form.messagePlaceholder" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-full">Send Message <i class="fas fa-paper-plane"></i></button>
+                        <button type="submit" class="btn btn-primary btn-full"><span data-i18n="form.submit">Send Message</span> <i class="fas fa-paper-plane"></i></button>
                     </form>
                 </div>
             </div>
@@ -117,7 +123,7 @@
                         <i class="fas fa-globe-americas"></i>
                         <span>Vr<strong>Travel</strong></span>
                     </a>
-                    <p>Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
+                    <p data-i18n="footer.brandDesc">Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
                     <div class="social-links">
                         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -126,38 +132,39 @@
                     </div>
                 </div>
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h4 data-i18n="footer.quickLinks">Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="destinations.html">Destinations</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="destinations.html" data-i18n="nav.destinations">Destinations</a></li>
+                        <li><a href="about.html" data-i18n="footer.aboutUs">About Us</a></li>
+                        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Top Destinations</h4>
+                    <h4 data-i18n="footer.topDest">Top Destinations</h4>
                     <ul>
-                        <li><a href="#">Maldives</a></li>
-                        <li><a href="#">Paris, France</a></li>
-                        <li><a href="#">Tokyo, Japan</a></li>
-                        <li><a href="#">Swiss Alps</a></li>
+                        <li><a href="destinations.html" data-i18n="place.maldives">Maldives</a></li>
+                        <li><a href="destinations.html" data-i18n="place.paris">Paris, France</a></li>
+                        <li><a href="destinations.html" data-i18n="place.tokyo">Tokyo, Japan</a></li>
+                        <li><a href="destinations.html" data-i18n="place.swissAlps">Swiss Alps</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Contact</h4>
+                    <h4 data-i18n="footer.contact">Contact</h4>
                     <ul>
                         <li><i class="fas fa-envelope"></i> hello@vrtravel.com</li>
                         <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-                        <li><i class="fas fa-map-marker-alt"></i> Wanderlust HQ</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.hq">Wanderlust HQ</span></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
             </div>
         </div>
     </footer>
 
+    <script src="js/translations.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

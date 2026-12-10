@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body data-title-i18n="title.destinations">
 
     <!-- Navigation -->
     <nav class="navbar navbar-solid" id="navbar">
@@ -19,14 +19,20 @@
                 <span>Vr<strong>Travel</strong></span>
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="destinations.html" class="active">Destinations</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="destinations.html" class="active" data-i18n="nav.destinations">Destinations</a></li>
+                <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -34,8 +40,8 @@
     <header class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1400&q=80')">
         <div class="hero-overlay"></div>
         <div class="page-hero-content">
-            <h1>Destinations</h1>
-            <p>Explore our curated collection of the world's most beautiful places</p>
+            <h1 data-i18n="destPage.title">Destinations</h1>
+            <p data-i18n="destPage.subtitle">Explore our curated collection of the world's most beautiful places</p>
         </div>
     </header>
 
@@ -43,12 +49,12 @@
     <section class="section">
         <div class="container">
             <div class="filter-tabs">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="asia">Asia</button>
-                <button class="filter-btn" data-filter="europe">Europe</button>
-                <button class="filter-btn" data-filter="americas">Americas</button>
-                <button class="filter-btn" data-filter="africa">Africa</button>
-                <button class="filter-btn" data-filter="oceania">Oceania</button>
+                <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
+                <button class="filter-btn" data-filter="asia" data-i18n="region.asia">Asia</button>
+                <button class="filter-btn" data-filter="europe" data-i18n="region.europe">Europe</button>
+                <button class="filter-btn" data-filter="americas" data-i18n="region.americas">Americas</button>
+                <button class="filter-btn" data-filter="africa" data-i18n="region.africa">Africa</button>
+                <button class="filter-btn" data-filter="oceania" data-i18n="region.oceania">Oceania</button>
             </div>
 
             <div class="dest-full-grid" id="destGrid">
@@ -57,13 +63,13 @@
                 <div class="dest-full-card" data-region="asia">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=600&q=80" alt="Tokyo">
-                        <span class="dest-region-badge">Asia</span>
+                        <span class="dest-region-badge" data-i18n="region.asia">Asia</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Tokyo, Japan</h3>
-                        <p>A mesmerizing blend of ultra-modern technology and ancient temples. From the neon-lit streets of Shibuya to the serene gardens of Meiji Shrine.</p>
+                        <h3 data-i18n="place.tokyo">Tokyo, Japan</h3>
+                        <p data-i18n="dest.tokyo.desc">A mesmerizing blend of ultra-modern technology and ancient temples. From the neon-lit streets of Shibuya to the serene gardens of Meiji Shrine.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Mar–May</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.tokyo.best">Best: Mar–May</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$</span>
                         </div>
                     </div>
@@ -72,13 +78,13 @@
                 <div class="dest-full-card" data-region="asia">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
-                        <span class="dest-region-badge">Asia</span>
+                        <span class="dest-region-badge" data-i18n="region.asia">Asia</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Bali, Indonesia</h3>
-                        <p>Lush rice terraces, ancient temples, and stunning beaches. Bali offers the perfect blend of adventure and relaxation.</p>
+                        <h3 data-i18n="dest.bali.title">Bali, Indonesia</h3>
+                        <p data-i18n="dest.bali.desc">Lush rice terraces, ancient temples, and stunning beaches. Bali offers the perfect blend of adventure and relaxation.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Apr–Oct</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.bali.best">Best: Apr–Oct</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $</span>
                         </div>
                     </div>
@@ -87,13 +93,13 @@
                 <div class="dest-full-card" data-region="asia">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="India">
-                        <span class="dest-region-badge">Asia</span>
+                        <span class="dest-region-badge" data-i18n="region.asia">Asia</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Rajasthan, India</h3>
-                        <p>Majestic palaces, vibrant bazaars, and the timeless beauty of the Taj Mahal. A land of color and culture like no other.</p>
+                        <h3 data-i18n="dest.india.title">Rajasthan, India</h3>
+                        <p data-i18n="dest.india.desc">Majestic palaces, vibrant bazaars, and the timeless beauty of the Taj Mahal. A land of color and culture like no other.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Oct–Mar</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.india.best">Best: Oct–Mar</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $</span>
                         </div>
                     </div>
@@ -103,13 +109,13 @@
                 <div class="dest-full-card" data-region="europe">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=80" alt="Paris">
-                        <span class="dest-region-badge">Europe</span>
+                        <span class="dest-region-badge" data-i18n="region.europe">Europe</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Paris, France</h3>
-                        <p>The City of Light captivates with world-class art, iconic architecture, exquisite cuisine, and romantic ambiance.</p>
+                        <h3 data-i18n="place.paris">Paris, France</h3>
+                        <p data-i18n="dest.paris.desc">The City of Light captivates with world-class art, iconic architecture, exquisite cuisine, and romantic ambiance.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Apr–Jun</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.paris.best">Best: Apr–Jun</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$$</span>
                         </div>
                     </div>
@@ -118,13 +124,13 @@
                 <div class="dest-full-card" data-region="europe">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Swiss Alps">
-                        <span class="dest-region-badge">Europe</span>
+                        <span class="dest-region-badge" data-i18n="region.europe">Europe</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Swiss Alps, Switzerland</h3>
-                        <p>Breathtaking mountain scenery, charming villages, world-class skiing, and pristine alpine lakes.</p>
+                        <h3 data-i18n="dest.swiss.title">Swiss Alps, Switzerland</h3>
+                        <p data-i18n="dest.swiss.desc">Breathtaking mountain scenery, charming villages, world-class skiing, and pristine alpine lakes.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Jun–Sep</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.swiss.best">Best: Jun–Sep</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$$</span>
                         </div>
                     </div>
@@ -133,13 +139,13 @@
                 <div class="dest-full-card" data-region="europe">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Santorini">
-                        <span class="dest-region-badge">Europe</span>
+                        <span class="dest-region-badge" data-i18n="region.europe">Europe</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Santorini, Greece</h3>
-                        <p>Iconic white-washed buildings, stunning sunsets over the caldera, and crystal-blue Aegean waters.</p>
+                        <h3 data-i18n="dest.santorini.title">Santorini, Greece</h3>
+                        <p data-i18n="dest.santorini.desc">Iconic white-washed buildings, stunning sunsets over the caldera, and crystal-blue Aegean waters.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: May–Oct</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.santorini.best">Best: May–Oct</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$</span>
                         </div>
                     </div>
@@ -149,13 +155,13 @@
                 <div class="dest-full-card" data-region="americas">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&q=80" alt="California">
-                        <span class="dest-region-badge">Americas</span>
+                        <span class="dest-region-badge" data-i18n="region.americas">Americas</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>California, USA</h3>
-                        <p>From the Pacific Coast Highway to Yosemite — golden beaches, towering redwoods, and endless sunshine.</p>
+                        <h3 data-i18n="dest.california.title">California, USA</h3>
+                        <p data-i18n="dest.california.desc">From the Pacific Coast Highway to Yosemite — golden beaches, towering redwoods, and endless sunshine.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: May–Oct</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.california.best">Best: May–Oct</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$</span>
                         </div>
                     </div>
@@ -164,13 +170,13 @@
                 <div class="dest-full-card" data-region="americas">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=600&q=80" alt="Machu Picchu Peru">
-                        <span class="dest-region-badge">Americas</span>
+                        <span class="dest-region-badge" data-i18n="region.americas">Americas</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Machu Picchu, Peru</h3>
-                        <p>The legendary Incan citadel perched high in the Andes. A bucket-list destination steeped in mystery and wonder.</p>
+                        <h3 data-i18n="dest.peru.title">Machu Picchu, Peru</h3>
+                        <p data-i18n="dest.peru.desc">The legendary Incan citadel perched high in the Andes. A bucket-list destination steeped in mystery and wonder.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: May–Sep</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.peru.best">Best: May–Sep</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$</span>
                         </div>
                     </div>
@@ -180,13 +186,13 @@
                 <div class="dest-full-card" data-region="africa">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&q=80" alt="Safari">
-                        <span class="dest-region-badge">Africa</span>
+                        <span class="dest-region-badge" data-i18n="region.africa">Africa</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Serengeti, Tanzania</h3>
-                        <p>Witness the Great Migration and encounter Africa's Big Five in one of the world's most iconic wildlife reserves.</p>
+                        <h3 data-i18n="dest.serengeti.title">Serengeti, Tanzania</h3>
+                        <p data-i18n="dest.serengeti.desc">Witness the Great Migration and encounter Africa's Big Five in one of the world's most iconic wildlife reserves.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Jun–Oct</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.serengeti.best">Best: Jun–Oct</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$$</span>
                         </div>
                     </div>
@@ -195,44 +201,45 @@
                 <div class="dest-full-card" data-region="africa">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=600&q=80" alt="Marrakech Morocco">
-                        <span class="dest-region-badge">Africa</span>
+                        <span class="dest-region-badge" data-i18n="region.africa">Africa</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Marrakech, Morocco</h3>
-                        <p>Vibrant souks, stunning riads, and the enchanting allure of the Sahara Desert at the edge of the city.</p>
+                        <h3 data-i18n="dest.morocco.title">Marrakech, Morocco</h3>
+                        <p data-i18n="dest.morocco.desc">Vibrant souks, stunning riads, and the enchanting allure of the Sahara Desert at the edge of the city.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Mar–May</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.morocco.best">Best: Mar–May</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Oceania -->
+                <!-- Maldives (Asia) -->
                 <div class="dest-full-card" data-region="asia">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Maldives">
-                        <span class="dest-region-badge">Asia</span>
+                        <span class="dest-region-badge" data-i18n="region.asia">Asia</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Maldives</h3>
-                        <p>Overwater bungalows, turquoise lagoons, and coral reefs teeming with marine life. Paradise found.</p>
+                        <h3 data-i18n="place.maldives">Maldives</h3>
+                        <p data-i18n="dest.maldives.desc">Overwater bungalows, turquoise lagoons, and coral reefs teeming with marine life. Paradise found.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Nov–Apr</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.maldives.best">Best: Nov–Apr</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$$</span>
                         </div>
                     </div>
                 </div>
 
+                <!-- Oceania -->
                 <div class="dest-full-card" data-region="oceania">
                     <div class="dest-full-img">
                         <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=600&q=80" alt="Australia">
-                        <span class="dest-region-badge">Oceania</span>
+                        <span class="dest-region-badge" data-i18n="region.oceania">Oceania</span>
                     </div>
                     <div class="dest-full-body">
-                        <h3>Sydney, Australia</h3>
-                        <p>The iconic Opera House, Bondi Beach, and the Great Barrier Reef — adventure awaits down under.</p>
+                        <h3 data-i18n="dest.sydney.title">Sydney, Australia</h3>
+                        <p data-i18n="dest.sydney.desc">The iconic Opera House, Bondi Beach, and the Great Barrier Reef — adventure awaits down under.</p>
                         <div class="dest-meta">
-                            <span><i class="fas fa-sun"></i> Best: Sep–Nov</span>
+                            <span><i class="fas fa-sun"></i> <span data-i18n="dest.sydney.best">Best: Sep–Nov</span></span>
                             <span><i class="fas fa-dollar-sign"></i> $$</span>
                         </div>
                     </div>
@@ -251,7 +258,7 @@
                         <i class="fas fa-globe-americas"></i>
                         <span>Vr<strong>Travel</strong></span>
                     </a>
-                    <p>Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
+                    <p data-i18n="footer.brandDesc">Inspiring wanderlust and sharing authentic travel stories from every corner of the world.</p>
                     <div class="social-links">
                         <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -260,38 +267,39 @@
                     </div>
                 </div>
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h4 data-i18n="footer.quickLinks">Quick Links</h4>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="destinations.html">Destinations</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="destinations.html" data-i18n="nav.destinations">Destinations</a></li>
+                        <li><a href="about.html" data-i18n="footer.aboutUs">About Us</a></li>
+                        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Top Destinations</h4>
+                    <h4 data-i18n="footer.topDest">Top Destinations</h4>
                     <ul>
-                        <li><a href="#">Maldives</a></li>
-                        <li><a href="#">Paris, France</a></li>
-                        <li><a href="#">Tokyo, Japan</a></li>
-                        <li><a href="#">Swiss Alps</a></li>
+                        <li><a href="destinations.html" data-i18n="place.maldives">Maldives</a></li>
+                        <li><a href="destinations.html" data-i18n="place.paris">Paris, France</a></li>
+                        <li><a href="destinations.html" data-i18n="place.tokyo">Tokyo, Japan</a></li>
+                        <li><a href="destinations.html" data-i18n="place.swissAlps">Swiss Alps</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>Contact</h4>
+                    <h4 data-i18n="footer.contact">Contact</h4>
                     <ul>
                         <li><i class="fas fa-envelope"></i> hello@vrtravel.com</li>
                         <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-                        <li><i class="fas fa-map-marker-alt"></i> Wanderlust HQ</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="footer.hq">Wanderlust HQ</span></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
+                <p data-i18n="footer.copyright">&copy; 2026 VrTravel. All rights reserved. Made with ❤️ for adventurers.</p>
             </div>
         </div>
     </footer>
 
+    <script src="js/translations.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
