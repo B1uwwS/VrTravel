@@ -124,49 +124,49 @@
                 <p class="section-desc" data-i18n="blog.desc">Fresh stories, practical tips, and honest guides from our latest adventures.</p>
             </div>
             <div class="stories-grid">
-                <article class="story-card">
-                    <div class="story-img">
+                <article class="story-card" data-story="s1">
+                    <a href="#story-s1" class="story-img" data-story-trigger="s1" aria-label="10 Hidden Gems in Bali You Won't Find in Guidebooks">
                         <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali temple">
                         <span class="story-category" data-i18n="blog.cat.sea">Southeast Asia</span>
-                    </div>
+                    </a>
                     <div class="story-body">
                         <div class="story-meta">
                             <span><i class="far fa-calendar"></i> <span data-i18n="blog.s1.date">Nov 20, 2026</span></span>
                             <span><i class="far fa-clock"></i> <span data-i18n="blog.s1.read">5 min read</span></span>
                         </div>
-                        <h3 data-i18n="blog.s1.title">10 Hidden Gems in Bali You Won't Find in Guidebooks</h3>
+                        <h3 class="story-title-link" data-story-trigger="s1" data-i18n="blog.s1.title">10 Hidden Gems in Bali You Won't Find in Guidebooks</h3>
                         <p data-i18n="blog.s1.desc">Beyond the tourist traps — discover Bali's secret waterfalls, temples, and rice terraces that most visitors miss.</p>
-                        <a href="#" class="read-more" data-i18n="blog.readMore">Read More →</a>
+                        <a href="#story-s1" class="read-more" data-story-trigger="s1" data-i18n="blog.readMore">Read More →</a>
                     </div>
                 </article>
-                <article class="story-card">
-                    <div class="story-img">
+                <article class="story-card" data-story="s2">
+                    <a href="#story-s2" class="story-img" data-story-trigger="s2" aria-label="Chasing the Northern Lights: A Complete Guide">
                         <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=600&q=80" alt="Northern Lights">
                         <span class="story-category" data-i18n="blog.cat.scandi">Scandinavia</span>
-                    </div>
+                    </a>
                     <div class="story-body">
                         <div class="story-meta">
                             <span><i class="far fa-calendar"></i> <span data-i18n="blog.s2.date">Nov 15, 2026</span></span>
                             <span><i class="far fa-clock"></i> <span data-i18n="blog.s2.read">7 min read</span></span>
                         </div>
-                        <h3 data-i18n="blog.s2.title">Chasing the Northern Lights: A Complete Guide</h3>
+                        <h3 class="story-title-link" data-story-trigger="s2" data-i18n="blog.s2.title">Chasing the Northern Lights: A Complete Guide</h3>
                         <p data-i18n="blog.s2.desc">Everything you need to know about witnessing the aurora borealis — best locations, timing, and photography tips.</p>
-                        <a href="#" class="read-more" data-i18n="blog.readMore">Read More →</a>
+                        <a href="#story-s2" class="read-more" data-story-trigger="s2" data-i18n="blog.readMore">Read More →</a>
                     </div>
                 </article>
-                <article class="story-card">
-                    <div class="story-img">
+                <article class="story-card" data-story="s3">
+                    <a href="#story-s3" class="story-img" data-story-trigger="s3" aria-label="The Ultimate Pacific Coast Highway Road Trip">
                         <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=600&q=80" alt="Road trip USA">
                         <span class="story-category" data-i18n="blog.cat.na">North America</span>
-                    </div>
+                    </a>
                     <div class="story-body">
                         <div class="story-meta">
                             <span><i class="far fa-calendar"></i> <span data-i18n="blog.s3.date">Nov 10, 2026</span></span>
                             <span><i class="far fa-clock"></i> <span data-i18n="blog.s3.read">6 min read</span></span>
                         </div>
-                        <h3 data-i18n="blog.s3.title">The Ultimate Pacific Coast Highway Road Trip</h3>
+                        <h3 class="story-title-link" data-story-trigger="s3" data-i18n="blog.s3.title">The Ultimate Pacific Coast Highway Road Trip</h3>
                         <p data-i18n="blog.s3.desc">From San Francisco to San Diego — the must-stop viewpoints, beaches, and small towns along the iconic PCH.</p>
-                        <a href="#" class="read-more" data-i18n="blog.readMore">Read More →</a>
+                        <a href="#story-s3" class="read-more" data-story-trigger="s3" data-i18n="blog.readMore">Read More →</a>
                     </div>
                 </article>
             </div>
@@ -228,6 +228,27 @@
             </div>
         </div>
     </section>
+
+    <!-- Story Reader Modal -->
+    <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+        <div class="story-modal-dialog">
+            <button type="button" class="story-modal-close" id="storyModalClose" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="story-modal-img-wrap">
+                <img id="storyModalImg" src="" alt="">
+                <span class="story-category" id="storyModalCategory"></span>
+            </div>
+            <div class="story-modal-content">
+                <div class="story-meta">
+                    <span><i class="far fa-calendar"></i> <span id="storyModalDate"></span></span>
+                    <span><i class="far fa-clock"></i> <span id="storyModalRead"></span></span>
+                </div>
+                <h2 id="storyModalTitle"></h2>
+                <div class="story-modal-body" id="storyModalBody"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">

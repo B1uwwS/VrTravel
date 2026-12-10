@@ -199,6 +199,102 @@ if (contactFormEl) {
     }
 }
 
+// ===== Travel Blog Story Modal =====
+const storyModal = document.getElementById('storyModal');
+if (storyModal) {
+    const STORIES_DATA = {
+        s1: {
+            img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80',
+            alt: 'Bali temple',
+            catKey: 'blog.cat.sea',
+            dateKey: 'blog.s1.date',
+            readKey: 'blog.s1.read',
+            titleKey: 'blog.s1.title',
+            bodyKey: 'blog.s1.body'
+        },
+        s2: {
+            img: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&q=80',
+            alt: 'Northern Lights',
+            catKey: 'blog.cat.scandi',
+            dateKey: 'blog.s2.date',
+            readKey: 'blog.s2.read',
+            titleKey: 'blog.s2.title',
+            bodyKey: 'blog.s2.body'
+        },
+        s3: {
+            img: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1200&q=80',
+            alt: 'Pacific Coast Highway',
+            catKey: 'blog.cat.na',
+            dateKey: 'blog.s3.date',
+            readKey: 'blog.s3.read',
+            titleKey: 'blog.s3.title',
+            bodyKey: 'blog.s3.body'
+        }
+    };
+
+    const modalImg = document.getElementById('storyModalImg');
+    const modalCat = document.getElementById('storyModalCategory');
+    const modalDate = document.getElementById('storyModalDate');
+    const modalRead = document.getElementById('storyModalRead');
+    const modalTitle = document.getElementById('storyModalTitle');
+    const modalBody = document.getElementById('storyModalBody');
+    const modalClose = document.getElementById('storyModalClose');
+    let activeStoryId = null;
+
+    function renderStoryModal(storyId) {
+        const story = STORIES_DATA[storyId];
+        if (!story) return;
+        activeStoryId = storyId;
+        modalImg.src = story.img;
+        modalImg.alt = story.alt;
+        modalCat.textContent = t(story.catKey);
+        modalDate.textContent = t(story.dateKey);
+        modalRead.textContent = t(story.readKey);
+        modalTitle.textContent = t(story.titleKey);
+        modalBody.innerHTML = t(story.bodyKey);
+    }
+
+    function openStoryModal(storyId) {
+        renderStoryModal(storyId);
+        storyModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeStoryModal() {
+        storyModal.classList.remove('open');
+        document.body.style.overflow = '';
+        activeStoryId = null;
+        modalImg.removeAttribute('src');
+    }
+
+    document.querySelectorAll('[data-story-trigger]').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            openStoryModal(trigger.dataset.storyTrigger);
+        });
+    });
+
+    if (modalClose) {
+        modalClose.addEventListener('click', closeStoryModal);
+    }
+
+    storyModal.addEventListener('click', (e) => {
+        if (e.target === storyModal) closeStoryModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && storyModal.classList.contains('open')) {
+            closeStoryModal();
+        }
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (activeStoryId) renderStoryModal(activeStoryId);
+        });
+    });
+}
+
 // ===== Scroll Reveal =====
 function setupReveal() {
     const revealElements = document.querySelectorAll(
